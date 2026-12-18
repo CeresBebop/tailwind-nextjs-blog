@@ -1,344 +1,203 @@
-![tailwind-nextjs-banner](/public/static/images/twitter-card.png)
+# 我的技术博客
 
-# Tailwind Nextjs Starter Blog
+基于 [timlrx/tailwind-nextjs-starter-blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) 改造的个人技术博客，面向 **GitHub Pages 纯静态导出**：
 
-[![GitHub Repo stars](https://img.shields.io/github/stars/timlrx/tailwind-nextjs-starter-blog?style=social)](https://GitHub.com/timlrx/tailwind-nextjs-starter-blog/stargazers/)
-[![GitHub forks](https://img.shields.io/github/forks/timlrx/tailwind-nextjs-starter-blog?style=social)](https://github.com/timlrx/tailwind-nextjs-starter-blog/forks)
-[![Twitter URL](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Ftwitter.com%2Ftimlrxx)](https://x.com/timlrxx)
-[![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&link=https://github.com/sponsors/timlrx)](https://github.com/sponsors/timlrx)
+- Next.js 15 App Router + `output: 'export'`，`out/` 目录可直接部署
+- 自动适配根路径（`*.github.io` 用户主页仓库 / 自定义域名）与子路径（项目仓库 `/<repo>`）
+- 中文简体（`zh-CN`）、默认跟随系统的深浅色切换、阅读优先的中文排版
+- 构建期本地搜索索引（`search.json` + kbar），不依赖服务端 API
+- 可选 Giscus 评论、可选外部 Newsletter 接口、可选 Umami 统计，默认关闭
+- GitHub Actions 自动构建并部署到 GitHub Pages
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/timlrx/tailwind-nextjs-starter-blog)
+## 快速开始
 
-This is a [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/) blogging starter template. Version 2 is based on Next App directory with [React Server Component](https://nextjs.org/docs/getting-started/react-essentials#server-components) and uses [Contentlayer](https://www.contentlayer.dev/) to manage markdown content.
-
-Probably the most feature-rich Next.js markdown blogging template out there. Easily configurable and customizable. Perfect as a replacement to existing Jekyll and Hugo individual blogs.
-
-Check out the documentation below to get started.
-
-Facing issues? Check the [FAQ page](https://github.com/timlrx/tailwind-nextjs-starter-blog/wiki) and do a search on past issues. Feel free to open a new issue if none has been posted previously.
-
-Feature request? Check the past discussions to see if it has been brought up previously. Otherwise, feel free to start a new discussion thread. All ideas are welcomed!
-
-## Variations
-
-**Note**: These are community contributed forks using different frameworks or with significant changes to the codebase - not officially supported.
-
-Astro alternative - [Tailwind Astro Template](https://github.com/wanoo21/tailwind-astro-starting-blog).
-
-Remix-run alternative - [Tailwind Remix-run Starter Blog Template](https://github.com/SangeetAgarwal/tailwind-remix-run-mdxjs-typescript-starter-blog).
-
-Internationalization support - [Template with i18n](https://tailwind-nextjs-starter-blog-i18n.vercel.app/) and [source code](https://github.com/PxlSyl/tailwind-nextjs-starter-blog-i18n/tree/main).
-
-## Examples V2
-
-- [Demo Blog](https://tailwind-nextjs-starter-blog.vercel.app/) - this repo
-- [My personal blog](https://www.timlrx.com) - modified to auto-generate blog posts with dates
-- [Karhdo's Blog](https://karhdo.dev) - Karhdo's Blog - Karhdo's Coding Adventure ([source code](https://github.com/Karhdo/karhdo.dev))
-- [SOTO's Blog](https://www.atksoto.com/) - A more personalized personal website upgraded from V1 ([source code](https://github.com/acsoto/soto-blog-nextjs))
-- [Prabhu's Blog](https://v1-prabhukirankonda.vercel.app) - Prabhu's Personal website with blog ([source code](https://github.com/prabhukiran8790/prabhukirankonda))
-- [Rabby Hasan's Blog](https://blog.rabbyhasan.com.bd/) - Rabby Hasan's personal blog about full stack development with cloud ([source code](https://github.com/rabbyalone/myblog))
-- [enscribe.dev](https://enscribe.dev) - enscribe's personal blog; cybersecurity shenanigans, frontend webdev, etc. ([source code](https://github.com/jktrn/enscribe.dev))
-- [dalelarroder.com](https://dalelarroder.com) - Dale Larroder's personal website upgraded from V1 ([source code](https://github.com/dlarroder/dalelarroder))
-- [thetalhatahir.com](https://www.thetalhatahir.com) - Talha Tahir's personal blog. Added article thumbnails, linkedIn card, Beautiful hero content, technology emoticons.
-- [homing.so](https://homing.so) - Homing's personal blog about the stuff he's learning ([source code](https://github.com/hominsu/blog))
-- [zS1m's Blog](https://contrails.space) - zS1m's personal blog for recording and sharing daily learning technical content ([source code](https://github.com/zS1m/nextjs-contrails))
-- [dariuszwozniak.net](https://dariuszwozniak.net/) - Software development blog ([source code](https://github.com/dariusz-wozniak/dariuszwozniak.net-v2))
-- [dreams.plus](https://dreams.plus) - Blog site for some thoughts and records for life and technology.
-- [francisaguilar.co blog](https://francisaguilar.co) - Francis Aguilar's personal blog that talks about tech, fitness, and personal development.
-- [Min71 Dev Blog](https://min71.dev) - Personal blog about Blockchain, Development and etc. ([source code](https://github.com/mingi3442/blog))
-- [Bryce Yu's Blog](https://earayu.github.io/) - Bryce Yu's personal Blog about distributed system, database, and web development. ([source code](https://github.com/earayu/earayu.github.io))
-- [Remote Startup Senpai Anime Series Website](https://remote-startup-senpai.com) - Landing page for the anime series Remote Startup Senpai.
-- [Secret Base](https://www.jachsu.com/) - Jac Hsu's personal Blog.talks about tech, thought, and life in general.
-- [Zsebinformatikus](https://www.zsebinformatikus.hu/) - The information superhighway guide blog.
-- [Anton Morgunov's Blog](https://blog.ischemist.com/) - talking about science without oversimplifications or why theoretical and computational chemistry is cool.
-- [Hans Blog](https://www.hansking.cn/) - Hans' personal blog, front-end technology, gallery and travel diary 中文. ([source code](https://github.com/hansking98/hans-nextjs-blog))
-- [London Tech Talk](https://london-tech-talk.com/) - A podcast exploring technology trends and expatriate living experiences. - 日本語
-- [CRUD Flow Blog](http://blog.ndamulelo.co.za/) - A technical blog about AI, Cloud Engineering, Data Science and Personal development
-- [Trillium's Blog](https://trilliumsmith.com/) - Modified to render resume pdf on `/resume` page. ([source code](https://github.com/trillium/trilliumsmith.com))
-- [Wujie's Blog: 旅行者计划](https://www.wujieli.com/) - Wujie's personal digital garden ([source code](https://github.com/wujieli0207/wujie-blog-next))
-- [Xiaodong's Blog](https://blog.linxiaodong.com) - Xiaodong's personal blog about front-end technology, and life. 「中文」([source code](https://github.com/buxuku/buxuku.github.io))
-- [Azurtelier.com](https://www.azurtelier.com/) - Amos's personal website for tech, music, AI illustrations, etc. [English/中文] ([Source code](https://github.com/AmosChenZixuan/Azurtelier.com))
-- [JoshHaines.com](https://www.JoshHaines.com/) - Personal website for Josh Haines. ([source code](https://github.com/jdhaines/joshhaines))
-- [Jigu's Blog](https://animeirl.top) - Jigu's personal blog about tech, crypto, golang, and life. 「中文」
-- [andrewsam.xyz](https://www.andrewsam.xyz/) - Andrew's Personal website using ShadCN, Prisma, MongoDB, Auth.js, Resume Page, Custom Experience timeline and technologies components. ([source code](https://github.com/andrew-sameh/andrewsam.xyz))
-- [Rulli Damara Putra's Portfolio](https://www.damaraputra.my.id/) - Rully's personal blog and portfolio.
-- [blog.taoluyuan.com 套路猿](https://blog.taoluyuan.com) - A personal tech blog that supports multi-theme switching. 「中英」
-- [LyricsDecode.com](https://lyricsdecode.com) - A song lyrics website offering original lyrics, Romanisation, and English translations with customisable viewing options.
-- [bmacharia.com](https://bmacharia.com/) - Benson Macharia's technical blog about Cybersecurity and IT Risk Management.
-- [armujahid.me](https://armujahid.me/) - Abdul Rauf's personal blog about tech and random stuff.
-- [leohuynh.dev](https://www.leohuynh.dev/) - 🇻🇳 Leo's dev blog – stories, insights, and ideas. Add `/snippets`, `/books` pages, add `ProfileCard`, `CareerTimeline` components and many more. ([source](https://github.com/hta218/leohuynh.dev))
-- [OpenSats Blog](https://opensats.org/blog) - A 501(c)(3) public charity which aims to sustainably fund free and open-source projects. ([source code](https://github.com/OpenSats/website))
-- [Schedles Blog](https://schedles.com/blog) - Social media scheduling tips, strategies, and product updates for content creators. ([Project Link](https://schedles.com))
-- [YawDev Blog](https://yawdev.org/blog) - IT-Agency / Software Development. Blog about tech and business ([Project Link](https://yawdev.org))
-- [Engineering Notes](https://www.jonvet.com) - Jonas Vetterle Personal Website & Blog. I'm writing articles about software engineering that interest me, including AI and Quantum Computing
-- [Screenager.dev](https://screenager.vercel.app) - Personal Website as Portfolio & Blog. Documenting my learning journey and some guides.
-- [kezhenxu94's blog](https://kezhenxu94.me) - Blogging about dev, tips & tricks, tutorials and more.
-- [Parminder's blog](https://singhspeak.com) - Thoughts on software development, life and more.
-- [wheelcircuit.com](https://wheelcircuit.com) - Automotive YouTube News & Videos blog, updated daily.
-- [taitrd.com](https://taitrd.com) - Tai's personal dev blog, technologies and coding activity with Dynamodb practice ([source code](https://github.com/taitrd/taitrd)).
-- [Shelton's Blog](https://www.sheltonma.top) - Sharing insights on TypeScript full-stack development (Next.js, React, Hono, Supabase), web crawlers, and other cutting-edge technologies.
-- [Culture DevOps](https://culturedevops.com/en) - Technical blog on DevOps practices and tools ([source code](https://github.com/CultureDevOps/blog)).
-- [InnovateWire Blog](https://innovatewire.com) - A tech blog about software automation and automation tools ([Project Link](https://innovatewire.com))
-- [MichaelScheiwiller.com](https://www.michaelscheiwiller.com/) - Mix of software and data engineering blog as well as personal notes and updates
-- [Wahyu Ikbal Personal Website](https://www.wahyuikbal.web.id) - Personal website with blog and ai feature, share about Technology literacy ([source code](https://github.com/wahyudesu/Personal-Website-Next-js-Obsidian-Ai-))
-- [ByteGeometry Blog](https://bytegeometry.com/blog) - Software development blog about tech trends and business growth. AI and web-apps development ([Project Link](https://bytegeometry.com))
-- [Farhad's Blog](https://www.farhad.my) - Farhad's personal website sharing tech news and insights on emerging technologies, with a focus on AI and Data Science ([Project Link](https://farhad.my))
-- [Utanzu Cybersecurity](https://utanzu.com/) – A thriving community where mentorship and expert training help cybersecurity professionals unlock their full potential and advance their careers.
-- [trungtmnguyen.com](https://www.trungtmnguyen.com/) - 🇻🇳 Trung's personal and technical blogs – some idea about me, tips, ideas and learned. Add some custom components, like: UnderlineHoverLink, Timeline, neon-border styles and will have more in the future. ([source](https://github.com/trungntm/trungtmnguyen.com))
-- [Ryan Fitton's Blog](https://ryanfitton.co.uk/) – A custom theme version with 'Portfolio' section. Used as a personal Blog/Portfolio for development projects. ([source code](https://github.com/ryanfitton/ryanfitton-nextjs-2024))
-- [ktovoz.com](https://www.ktovoz.com/) - Kto's personal blog, sharing life, technology. Added article categories and article directory navigation 「中文」
-
-Using the template? Feel free to create a PR and add your blog to this list.
-
-## Examples V1
-
-[v1-blogs-showcase.webm](https://github.com/timlrx/tailwind-nextjs-starter-blog/assets/28362229/2124c81f-b99d-4431-839c-347e01a2616c)
-
-Thanks to the community of users and contributors to the template! We are no longer accepting new blog listings over here. If you have updated from version 1 to version 2, feel free to remove your blog from this list and add it to the one above.
-
-- [Aloisdg's cookbook](https://tambouille.vercel.app/) - with pictures and recipes!
-- [GautierArcin's demo with next translate](https://tailwind-nextjs-starter-blog-seven.vercel.app/) - includes translation of mdx posts, [source code](https://github.com/GautierArcin/tailwind-nextjs-starter-blog/tree/demo/next-translate)
-- [David Levai's digital garden](https://davidlevai.com/) - customized design and added email subscriptions
-- [thvu.dev](https://thvu.dev) - Added `mdx-embed`, view count, reading minutes and more.
-- [irvin.dev](https://www.irvin.dev/) - Irvin Lin's personal site. Added YouTube embedding.
-- [KirillSo.com](https://www.kirillso.com/) - Personal blog & website.
-- [slightlysharpe.com](https://slightlysharpe.com) - [Tincre's](https://tincre.com) main company blog
-- [blog.b00st.com](https://blog.b00st.com) - [b00st.com's](https://b00st.com) main music promotion blog
-- [astrosaurus.me](https://astrosaurus.me/) - Ephraim Atta-Duncan's Personal Blog
-- [dhanrajsp.me](https://dhanrajsp.me/) - Dhanraj's personal site and blog.
-- [blog.r00ks.io](https://blog.r00ks.io/) - Austin Rooks's personal blog ([source code](https://github.com/Austionian/blog.r00ks)).
-- [honghong.me](https://honghong.me) - Tszhong's personal website ([source code](https://github.com/tszhong0411/home))
-- [marceloformentao.dev](https://marceloformentao.dev) - Marcelo Formentão personal website ([source code](https://github.com/marceloavf/marceloformentao.dev)).
-- [abiraja.com](https://www.abiraja.com/) - with a [runnable JS code snippet component!](https://www.abiraja.com/blog/querying-solana-blockchain)
-- [bpiggin.com](https://www.bpiggin.com) - Ben Piggin's personal blog
-- [maqib.cn](https://maqib.cn) - A blog of Chinese front-end developers 狂奔小马的博客 ([源码](https://github.com/maqi1520/nextjs-tailwind-blog))
-- [ambilena.com](https://ambilena.com/) - Electronic Music Blog & imprint for upcoming musicians.
-- [techipedia](https://techipedia.vercel.app) - Simple blogging progressive web app with custom installation button and top progress bar
-- [reubence.com](https://reubence.com) - Reuben Rapose's Digital Garden
-- [axolo.co/blog](https://axolo.co/blog) - Engineering management news & axolo.co updates (with image preview for article in the home page)
-- [musing.vercel.app](https://musing.vercel.app/) - Parth Desai's personal blog ([source code](https://github.com/pycoder2000/blog))
-- [onyourmental.com](https://www.onyourmental.com/) - [Curtis Warcup's](https://github.com/Cwarcup) website for the On Your Mental Podcast ([source code](https://github.com/Cwarcup/on-your-mental))
-- [cwarcup.com](https://www.cwarcup.com/) - Curtis Warcup's personal website and blog ([source code](https://github.com/Cwarcup/personal-blog)).
-- [jmalvarez.dev](https://www.jmalvarez.dev/) - José Miguel Álvarez's personal blog ([source code](https://github.com/josemiguel-alvarez/nextjs-blog))
-- [justingosses.com](https://justingosses.com/) - Justin Gosses's personal website and blog ([source code](https://github.com/JustinGOSSES/justingosses-website))
-- [raphaelchelly.com](https://www.raphaelchelly.com/) - Raphaël Chelly's personal website and blog ([source code](https://github.com/raphaelchelly/raph_www))
-- [kaveh.page](https://kaveh.page) - Kaveh Tehrani's personal blog. Added tags directory, profile card, time-to-read on posts directory, etc.
-- [drakerossman.com](https://drakerossman.com/) - Drake Rossman's blog about NixOS, Rust, Software Architecture and Engineering Management, as well as general musings.
-- [meamenu.com](https://www.meamenu.com) - Landing page and product blog starting from this template. It also uses [framer-motion](https://www.framer.com/motion) for animations, custom layout templates, [waline](https://waline.js.org/en/) for blog comments and [primereact](https://primereact.org/) forms [Ita]
-- [giovanni.orciuolo.it](https://giovanni.orciuolo.it) - Giovanni Orciuolo's personal website, blog and everything nerd.
-
-## Motivation
-
-I wanted to port my existing blog to Nextjs and Tailwind CSS but there was no easy out of the box template to use so I decided to create one. Design is adapted from [Tailwindlabs blog](https://github.com/tailwindlabs/blog.tailwindcss.com).
-
-I wanted it to be nearly as feature-rich as popular blogging templates like [beautiful-jekyll](https://github.com/daattali/beautiful-jekyll) and [Hugo Academic](https://github.com/wowchemy/wowchemy-hugo-modules) but with the best of React's ecosystem and current web development's best practices.
-
-## Features
-
-- Next.js with Typescript
-- [Contentlayer](https://www.contentlayer.dev/) to manage content logic
-- Easy styling customization with [Tailwind 3.0](https://tailwindcss.com/blog/tailwindcss-v3) and primary color attribute
-- [MDX - write JSX in markdown documents!](https://mdxjs.com/)
-- Near perfect lighthouse score - [Lighthouse report](https://www.webpagetest.org/result/230805_BiDcBQ_4H7)
-- Lightweight, 85kB first load JS
-- Mobile-friendly view
-- Light and dark theme
-- Font optimization with [next/font](https://nextjs.org/docs/app/api-reference/components/font)
-- Integration with [pliny](https://github.com/timlrx/pliny) that provides:
-  - Multiple analytics options including [Umami](https://umami.is/), [Plausible](https://plausible.io/), [Simple Analytics](https://simpleanalytics.com/), Posthog and Google Analytics
-  - Comments via [Giscus](https://github.com/laymonage/giscus), [Utterances](https://github.com/utterance/utterances) or Disqus
-  - Newsletter API and component with support for Mailchimp, Buttondown, Convertkit, Klaviyo, Revue, Emailoctopus and Beehiiv
-  - Command palette search with [Kbar](https://github.com/timc1/kbar) or Algolia
-- Server-side syntax highlighting with line numbers and line highlighting via [rehype-prism-plus](https://github.com/timlrx/rehype-prism-plus)
-- Math display supported via [KaTeX](https://katex.org/)
-- Citation and bibliography support via [rehype-citation](https://github.com/timlrx/rehype-citation)
-- [Github alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) via [remark-github-blockquote-alert](https://github.com/jaywcjlove/remark-github-blockquote-alert)
-- Automatic image optimization via [next/image](https://nextjs.org/docs/basic-features/image-optimization)
-- Support for tags - each unique tag will be its own page
-- Support for multiple authors
-- 3 different blog layouts
-- 2 different blog listing layouts
-- Support for nested routing of blog posts
-- Projects page
-- Preconfigured security headers
-- SEO friendly with RSS feed, sitemaps and more!
-
-## Sample posts
-
-- [A markdown guide](https://tailwind-nextjs-starter-blog.vercel.app/blog/github-markdown-guide)
-- [Learn more about images in Next.js](https://tailwind-nextjs-starter-blog.vercel.app/blog/guide-to-using-images-in-nextjs)
-- [A tour of math typesetting](https://tailwind-nextjs-starter-blog.vercel.app/blog/deriving-ols-estimator)
-- [Simple MDX image grid](https://tailwind-nextjs-starter-blog.vercel.app/blog/pictures-of-canada)
-- [Example of long prose](https://tailwind-nextjs-starter-blog.vercel.app/blog/the-time-machine)
-- [Example of Nested Route Post](https://tailwind-nextjs-starter-blog.vercel.app/blog/nested-route/introducing-multi-part-posts-with-nested-routing)
-
-## Quick Start Guide
-
-1. Clone the repo
+要求 Node.js >= 20（GitHub Actions 使用 Node 22），包管理器统一为 **npm**。
 
 ```bash
-npx degit 'timlrx/tailwind-nextjs-starter-blog'
+npm ci
+npm run dev        # 本地开发 http://localhost:3000
+npm run build      # 静态导出到 out/，并生成 RSS、校验产物
+npm run preview    # 本地预览 out/
+npm run typecheck  # TypeScript 检查
 ```
 
-2. Personalize `siteMetadata.js` (site related information)
-3. Modify the content security policy in `next.config.js` if you want to use
-   other analytics provider or a commenting solution other than giscus.
-4. Personalize `authors/default.md` (main author)
-5. Modify `projectsData.ts`
-6. Modify `headerNavLinks.ts` to customize navigation links
-7. Add blog posts
-8. Deploy on Vercel
+> `npm run build` 会自动先执行 `prebuild` 清理 Contentlayer 缓存，再执行 `next build` 与 `postbuild`。
+> 首次构建前需要生成 `.contentlayer`，因此 `typecheck` 建议在构建之后运行。
 
-## Installation
+## 部署路径与站点地址
+
+路径解析集中在 `lib/siteConfig.js`，优先级如下：
+
+1. 显式设置 `NEXT_PUBLIC_BASE_PATH`（或 `BASE_PATH`）；值为 `/` 表示根路径。
+2. 从 `NEXT_PUBLIC_SITE_URL`（或 `SITE_URL`）自带的路径推导，例如 `https://user.github.io/my-blog` → `/my-blog`。
+3. GitHub Actions 中根据 `GITHUB_REPOSITORY` 自动推导：
+   - 仓库名为 `<owner>.github.io`：根路径；
+   - 其他仓库：`/<repo>` 子路径；
+   - 未配置站点地址时，站点源自动使用 `https://<owner>.github.io`。
+4. `public/CNAME` 存在且未显式配置站点地址时，自动使用 `https://<CNAME>`，并视为根路径。
+
+`next.config.js` 会把解析结果写入 `basePath`、`assetPrefix`、`NEXT_PUBLIC_BASE_PATH` 与 `NEXT_PUBLIC_SITE_URL`，所以页面、`_next` 资源、favicon、头像、MDX 图片、搜索索引、RSS 与 sitemap 使用的是同一套地址。
+
+### 常见组合
+
+| 部署方式                             | 站点地址                          | 部署路径   | 需要配置的变量                                          |
+| ------------------------------------ | --------------------------------- | ---------- | ------------------------------------------------------- |
+| 用户主页仓库 `alice/alice.github.io` | `https://alice.github.io`         | `/`        | 无需配置，Actions 自动推导                              |
+| 项目仓库 `alice/my-blog`             | `https://alice.github.io/my-blog` | `/my-blog` | 无需配置，Actions 自动推导；本地开发建议写 `.env.local` |
+| 自定义域名 `blog.example.com`        | `https://blog.example.com`        | `/`        | 提交 `public/CNAME`；不要设置 `NEXT_PUBLIC_BASE_PATH`   |
+
+本地开发想模拟子路径部署：
 
 ```bash
-yarn
+# .env.local（不要提交）
+NEXT_PUBLIC_SITE_URL=https://alice.github.io/my-blog
+NEXT_PUBLIC_BASE_PATH=/my-blog
 ```
 
-Please note, that if you are using Windows, you may need to run:
+## 环境变量
 
-```bash
-$env:PWD = $(Get-Location).Path
-```
+复制 `.env.example` 为 `.env.local` 按需填写；在 GitHub Actions 中则配置到
+**Settings → Secrets and variables → Actions → Variables**（工作流已逐项传入）。
 
-## Development
+| 变量                              | 默认值                                       | 用途                                                   |
+| --------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`            | `https://YOUR_USERNAME.github.io`            | 站点公开地址（可含子路径）                             |
+| `NEXT_PUBLIC_BASE_PATH`           | 自动推导                                     | 显式指定部署路径；`/` 表示根路径                       |
+| `NEXT_PUBLIC_SITE_REPO`           | `https://github.com/YOUR_USERNAME/YOUR_REPO` | 页脚/导航中的仓库链接                                  |
+| `NEXT_PUBLIC_GITHUB_URL`          | `https://github.com/YOUR_USERNAME`           | 社交图标 GitHub 链接                                   |
+| `NEXT_PUBLIC_COMMENTS_ENABLED`    | `false`                                      | 是否启用 Giscus；需为 `true` 且以下四项齐全            |
+| `NEXT_PUBLIC_GISCUS_REPO`         | -                                            | Giscus 仓库，格式 `owner/repo`                         |
+| `NEXT_PUBLIC_GISCUS_REPO_ID`      | -                                            | Giscus 仓库 ID（giscus.app 生成）                      |
+| `NEXT_PUBLIC_GISCUS_CATEGORY`     | `Announcements`                              | Discussions 分类名                                     |
+| `NEXT_PUBLIC_GISCUS_CATEGORY_ID`  | -                                            | Discussions 分类 ID                                    |
+| `NEXT_PUBLIC_NEWSLETTER_ENABLED`  | `false`                                      | 是否显示订阅表单；需同时提供外部接口                   |
+| `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | -                                            | 第三方表单/函数接口的完整 URL（POST JSON `{ email }`） |
+| `NEXT_PUBLIC_UMAMI_ID`            | -                                            | 可选 Umami Website ID；留空不输出统计脚本              |
 
-First, run the development server:
+> 所有 `NEXT_PUBLIC_*` 都会进入客户端 bundle，**不要放密钥、Token 或私有仓库 ID 之外的敏感信息**。
 
-```bash
-yarn dev
-```
+## 个人信息与站点配置
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 文件                       | 说明                                                             |
+| -------------------------- | ---------------------------------------------------------------- |
+| `data/siteMetadata.js`     | 站点标题、作者、描述、邮箱、社交链接、评论/搜索/Newsletter 配置  |
+| `data/headerNavLinks.ts`   | 顶部导航（博客 / 标签 / 项目 / 关于）                            |
+| `data/projectsData.ts`     | 项目页卡片；图片路径写 `/static/images/...` 即可                 |
+| `data/authors/default.mdx` | 作者头像、简介与社交链接；头像路径写 `/static/images/avatar.png` |
+| `app/layout.tsx`           | `<html lang="zh-CN">`、favicon、主题色、RSS、全站 metadata       |
+| `public/static/...`        | 头像、Logo、banner、文章配图与 favicon                           |
 
-Edit the layout in `app` or content in `data`. With live reloading, the pages auto-updates as you edit them.
+站内资源（头像、项目图、MDX 配图、favicon）在配置里统一写 **不带 `basePath` 的根相对路径**，例如 `/static/images/avatar.png`；组件与 metadata 会按当前部署路径补全，重复构建不会出现双前缀。
 
-## Extend / Customize
+## 写文章
 
-`data/siteMetadata.js` - contains most of the site related information which should be modified for a user's need.
+文章放在 `data/blog/`，使用 MDX：
 
-`data/authors/default.md` - default author information (required). Additional authors can be added as files in `data/authors`.
-
-`data/projectsData.js` - data used to generate styled card on the projects page.
-
-`data/headerNavLinks.js` - navigation links.
-
-`data/logo.svg` - replace with your own logo.
-
-`data/blog` - replace with your own blog posts.
-
-`public/static` - store assets such as images and favicons.
-
-`tailwind.config.js` and `css/tailwind.css` - tailwind configuration and stylesheet which can be modified to change the overall look and feel of the site.
-
-`css/prism.css` - controls the styles associated with the code blocks. Feel free to customize it and use your preferred prismjs theme e.g. [prism themes](https://github.com/PrismJS/prism-themes).
-
-`contentlayer.config.ts` - configuration for Contentlayer, including definition of content sources and MDX plugins used. See [Contentlayer documentation](https://www.contentlayer.dev/docs/getting-started) for more information.
-
-`components/MDXComponents.js` - pass your own JSX code or React component by specifying it over here. You can then use them directly in the `.mdx` or `.md` file. By default, a custom link, `next/image` component, table of contents component and Newsletter form are passed down. Note that the components should be default exported to avoid [existing issues with Next.js](https://github.com/vercel/next.js/issues/51593).
-
-`layouts` - main templates used in pages:
-
-- There are currently 3 post layouts available: `PostLayout`, `PostSimple` and `PostBanner`. `PostLayout` is the default 2 column layout with meta and author information. `PostSimple` is a simplified version of `PostLayout`, while `PostBanner` features a banner image.
-- There are 2 blog listing layouts: `ListLayout`, the layout used in version 1 of the template with a search bar and `ListLayoutWithTags`, currently used in version 2, which omits the search bar but includes a sidebar with information on the tags.
-
-`app` - pages to route to. Read the [Next.js documentation](https://nextjs.org/docs/app) for more information.
-
-`next.config.js` - configuration related to Next.js. You need to adapt the Content Security Policy if you want to load scripts, images etc. from other domains.
-
-## Post
-
-Content is modelled using [Contentlayer](https://www.contentlayer.dev/), which allows you to define your own content schema and use it to generate typed content objects. See [Contentlayer documentation](https://www.contentlayer.dev/docs/getting-started) for more information.
-
-### Frontmatter
-
-Frontmatter follows [Hugo's standards](https://gohugo.io/content-management/front-matter/).
-
-Please refer to `contentlayer.config.ts` for an up to date list of supported fields. The following fields are supported:
-
-```
-title (required)
-date (required)
-tags (optional)
-lastmod (optional)
-draft (optional)
-summary (optional)
-images (optional)
-authors (optional list which should correspond to the file names in `data/authors`. Uses `default` if none is specified)
-layout (optional list which should correspond to the file names in `data/layouts`)
-canonicalUrl (optional, canonical url for the post for SEO)
-```
-
-Here's an example of a post's frontmatter:
-
-```
+```mdx
 ---
-title: 'Introducing Tailwind Nexjs Starter Blog'
-date: '2021-01-12'
-lastmod: '2021-01-18'
-tags: ['next-js', 'tailwind', 'guide']
+title: 文章标题
+date: '2026-12-18'
+lastmod: '2026-12-18'
+tags: ['Next.js', '静态站点']
 draft: false
-summary: 'Looking for a performant, out of the box template, with all the best in web technology to support your blogging needs? Checkout the Tailwind Nextjs Starter Blog template.'
-images: ['/static/images/canada/mountains.jpg', '/static/images/canada/toronto.jpg']
-authors: ['default', 'sparrowhawk']
+summary: 列表页与 SEO 使用的摘要
+images: '/static/images/blog/example.png'
 layout: PostLayout
-canonicalUrl: https://tailwind-nextjs-starter-blog.vercel.app/blog/introducing-tailwind-nextjs-starter-blog
+authors: ['default']
 ---
+
+正文从这里开始。
 ```
 
-## Deploy
+- 配图放到 `public/static/images/blog/`，在 MDX 中用 `/static/images/blog/example.png` 引用。
+- 目录使用模板约定：`<TOCInline toc={props.toc} asDisclosure />`（或 `asDisclosure={false}`）。
+- 支持 GFM 表格、代码块高亮、引用、图片、数学公式与 GitHub Alert。
+- `draft: true` 的文章在正式构建中不会生成页面，也不会进入 sitemap/RSS。
+- 文章 slug 即文件名；中文标签页会在 `postbuild` 阶段从百分号编码目录合并回解码后的目录，确保 GitHub Pages 可直接访问。
 
-### GitHub Pages
+## 静态导出的取舍与替代方案
 
-A [`pages.yml`](.github/workflows/pages.yml) workflow is already provided. Simply select "GitHub Actions" in: `Settings > Pages > Build and deployment > Source`.
+| 原模板能力                   | 与静态导出的冲突                      | 当前方案                                                                                                |
+| ---------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `headers()`                  | `output: 'export'` 不支持             | 已移除；`referrer` 通过 metadata 输出，其余安全头用外部 CDN 配置，或在 `app/layout.tsx` 中补充 `<meta>` |
+| `redirects()` / `rewrites()` | 静态导出不支持                        | 已移除；需要跳转时在页面内使用客户端跳转，或使用外部 CDN 规则                                           |
+| `app/api/newsletter`         | 需要 Node 运行时                      | 已删除；Newsletter 默认关闭，启用时指向第三方外部接口                                                   |
+| Giscus 评论                  | 纯客户端组件，依赖 GitHub Discussions | 默认关闭；填写环境变量后仅在文章页客户端加载                                                            |
+| Algolia / 服务端搜索         | 需要外部服务或服务端                  | 使用构建期本地索引：`public/search.json` + kbar                                                         |
+| Umami 统计                   | 可选外部脚本                          | 未填写 `NEXT_PUBLIC_UMAMI_ID` 时不输出任何统计脚本                                                      |
 
-### Vercel
+### 安全响应头建议
 
-The easiest way to deploy the template is to deploy on [Vercel](https://vercel.com). Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Pages 本身不能自定义响应头。可选做法：
 
-### Netlify
+- 在 `app/layout.tsx` 的 metadata 中保留 `referrer: 'strict-origin-when-cross-origin'`；必要的 `<meta http-equiv>` 可放在根布局中（注意部分头对 CSP 等支持有限）。
+- 在 Cloudflare 等 CDN 前配置 HSTS、CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Permissions-Policy` 等。启用 Giscus 时 CSP 需放行 `https://giscus.app`；启用 Umami 时放行对应统计域名。
 
-[Netlify](https://www.netlify.com/)’s Next.js runtime configures enables key Next.js functionality on your website without the need for additional configurations. Netlify generates serverless functions that will handle Next.js functionalities such as server-side rendered (SSR) pages, incremental static regeneration (ISR), `next/images`, etc.
+## GitHub Pages 部署
 
-See [Next.js on Netlify](https://docs.netlify.com/integrations/frameworks/next-js/overview/#next-js-runtime) for suggested configuration values and more details.
+工作流位于 `.github/workflows/deploy.yml`，监听 `main` 分支 push（也支持手动触发）：
 
-### Static hosting services (GitHub Pages / S3 / Firebase etc.)
+1. `actions/checkout@v4`
+2. `actions/setup-node@v4`（Node 22，缓存 npm）
+3. `npm ci`
+4. `npm run build`（传入仓库 Variables）
+5. `actions/configure-pages@v5`
+6. `actions/upload-pages-artifact@v3` 上传 `./out`
+7. `actions/deploy-pages@v4` 发布
 
-Run:
+权限为 `contents: read`、`pages: write`、`id-token: write`，并设置了 `pages` 并发组。
 
-```sh
-$ EXPORT=1 UNOPTIMIZED=1 yarn build
+### 需要手动在 GitHub 仓库完成的设置
+
+- [ ] **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+- [ ] 确保默认分支名为 `main`（或修改工作流 `on.push.branches`）。
+- [ ] **Settings → Secrets and variables → Actions → Variables** 按需填写上表变量；未填写的变量会以空字符串传入，由 `lib/siteConfig.js` 自动推导。
+- [ ] **自定义域名**：在 **Settings → Pages → Custom domain** 填写域名并保存，GitHub 会生成 `CNAME` 文件；请把 `CNAME` 内容同步到仓库的 `public/CNAME` 并提交，构建时才能自动识别自定义域名并生成正确绝对地址。随后开启 **Enforce HTTPS**，并在 DNS 服务商处配置 `CNAME`（子域名 → `<username>.github.io`）或 `A/AAAA`（根域名）。
+- [ ] **Giscus**（可选）：
+  1. 仓库公开，安装 [giscus app](https://github.com/apps/giscus)，在 **Settings → General → Features** 启用 **Discussions**；
+  2. 创建或确认一个公告类型的 Discussion 分类（默认 `Announcements`）；
+  3. 打开 [giscus.app](https://giscus.app)，填入仓库并生成 `repoId`、`categoryId`；
+  4. 在 Actions Variables 设置 `NEXT_PUBLIC_COMMENTS_ENABLED=true`、`NEXT_PUBLIC_GISCUS_REPO`、`NEXT_PUBLIC_GISCUS_REPO_ID`、`NEXT_PUBLIC_GISCUS_CATEGORY`、`NEXT_PUBLIC_GISCUS_CATEGORY_ID`；
+  5. 重新运行部署工作流。
+- [ ] **Newsletter**（可选）：准备支持 `POST { email }` 的外部表单接口后，设置 `NEXT_PUBLIC_NEWSLETTER_ENABLED=true` 与 `NEXT_PUBLIC_NEWSLETTER_ENDPOINT`。
+- [ ] 首次部署后，在 **Settings → Pages** 查看发布的 URL，并在仓库 **About** 中填写站点地址。
+
+## 构建产物与校验
+
+`npm run build` 会依次执行：
+
+1. `scripts/prebuild.mjs`：清理 `.contentlayer` 与旧的 `public/search.json`，避免切换站点地址后 Contentlayer 缓存仍保留旧绝对 URL。
+2. `next build`：生成 `.contentlayer`、`public/search.json` 并导出 `out/`。
+3. `scripts/postbuild.mjs`：
+   - 把 `out/tags/` 下的百分号编码目录（如 `%E5%86%99%E4%BD%9C`）合并回解码目录（如 `写作`），避免中文标签页在 GitHub Pages 上 404；
+   - 生成 `out/feed.xml` 与每个标签的 `out/tags/<tag>/feed.xml`；
+   - 兜底写入 `out/.nojekyll`（`public/.nojekyll` 也会被 Next 复制）；
+   - 校验 `index.html`、`404.html`、`sitemap.xml`、`robots.txt`、`feed.xml`、`search.json`、`_next`、`.nojekyll` 是否存在。
+
+`sitemap.ts` 与 `robots.ts` 使用 `export const dynamic = 'force-static'`；文章、标签、分页路由均实现了 `generateStaticParams()`，并设置 `dynamicParams = false`。
+
+## 目录结构（节选）
+
+```text
+app/                    App Router 页面、sitemap.ts、robots.ts、seo.tsx
+components/             页头/页脚、评论、搜索、Newsletter、MDX 组件
+data/                   站点配置、导航、项目、作者与 MDX 文章
+layouts/                文章与列表布局
+lib/                    站点路径解析、标签参数解码
+public/                 静态资源、favicon、.nojekyll
+scripts/                prebuild / postbuild / rss
+css/tailwind.css        中文排版与深浅色样式
+.github/workflows/      GitHub Pages 部署工作流
 ```
 
-Then, deploy the generated `out` folder or run `npx serve out` it locally.
+## 常见问题
 
-> [!IMPORTANT]
-> If deploying with a URL base path, like https://example.org/myblog you need an extra `BASE_PATH` shell-var to the build command:
->
-> ```sh
-> $ EXPORT=1 UNOPTIMIZED=1 BASE_PATH=/myblog yarn build
-> ```
->
-> => In your code, `${process.env.BASE_PATH || ''}/robots.txt` will print `"/myblog/robots.txt"` in the `out` build (or only `/robots.txt` if `yarn dev`, ie: on localhost:3000)
+- **内页刷新 404**：确认 `trailingSlash: true` 已开启，且 Pages Source 为 GitHub Actions。
+- **子路径部署资源 404**：检查 `NEXT_PUBLIC_SITE_URL` 是否带仓库子路径，或显式设置 `NEXT_PUBLIC_BASE_PATH=/<repo>`；不要在自定义域名场景设置子路径。
+- **中文标签页 404 / 标题乱码**：确认使用的是仓库内的 `postbuild.mjs` 与 `lib/tagParams.ts`，不要跳过 `postbuild`。
+- **OG 图片 / JSON-LD 地址重复前缀**：`socialBanner` 在 `siteMetadata.js` 中保持不带 `basePath`；需要绝对地址的地方由 `toAbsoluteUrl` 统一拼接。
+- **Actions 中 `npm ci` 失败**：确保提交了 `package-lock.json`，不要混用 `yarn.lock` / `pnpm-lock.yaml`。
 
-> [!TIP]
-> Alternatively to `UNOPTIMIZED=1`, to continue using `next/image`, you can use an alternative image optimization provider such as Imgix, Cloudinary or Akamai. See [image optimization documentation](https://nextjs.org/docs/app/building-your-application/deploying/static-exports#image-optimization) for more details.
+## 许可
 
-Consider removing the following features that cannot be used in a static build:
-
-1. Comment out `headers()` from `next.config.js`.
-2. Remove `api` folder and components which call the server-side function such as the Newsletter component. Not technically required and the site will build successfully, but the APIs cannot be used as they are server-side functions.
-
-## Frequently Asked Questions
-
-- [How can I add a custom MDX component?](/faq/custom-mdx-component.md)
-- [How can I customize the `kbar` search?](/faq/customize-kbar-search.md)
-- [Deploy with docker](/faq/deploy-with-docker.md)
-
-## Support
-
-Using the template? Support this effort by giving a star on GitHub, sharing your own blog and giving a shoutout on Twitter or becoming a project [sponsor](https://github.com/sponsors/timlrx).
-
-## Licence
-
-[MIT](https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/main/LICENSE) © [Timothy Lin](https://www.timlrx.com)
+沿用模板的 [MIT License](./LICENSE)。视觉与示例内容为本项目重新生成的占位素材，可直接替换。

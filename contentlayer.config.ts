@@ -29,6 +29,18 @@ import prettier from 'prettier'
 const root = process.cwd()
 const isProduction = process.env.NODE_ENV === 'production'
 
+function toAbsoluteUrl(value?: string) {
+  if (!value) return `${siteMetadata.siteUrl}/`
+  if (/^https?:\/\//i.test(value)) return value
+  const basePath = siteMetadata.basePath || ''
+  const pathname = value.startsWith('/') ? value : `/${value}`
+  const withBasePath =
+    basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+      ? pathname
+      : `${basePath}${pathname}`
+  return `${siteMetadata.siteOrigin}${withBasePath}`
+}
+
 // heroicon mini link
 const icon = fromHtmlIsomorphic(
   `
@@ -121,8 +133,10 @@ export const Blog = defineDocumentType(() => ({
         datePublished: doc.date,
         dateModified: doc.lastmod || doc.date,
         description: doc.summary,
-        image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
-        url: `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
+        image: toAbsoluteUrl(
+          (Array.isArray(doc.images) ? doc.images[0] : doc.images) || siteMetadata.socialBanner
+        ),
+        url: `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}/`,
       }),
     },
   },

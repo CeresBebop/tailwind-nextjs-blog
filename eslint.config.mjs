@@ -14,7 +14,13 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['next-env.d.ts', 'next.config.js'],
+    ignores: [
+      'next-env.d.ts',
+      'next.config.js',
+      '.next/**',
+      'out/**',
+      '.contentlayer/**',
+    ],
   },
   js.configs.recommended,
   ...compat.extends(

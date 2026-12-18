@@ -21,6 +21,18 @@ const layouts = {
   PostBanner,
 }
 
+function toAbsoluteUrl(value?: string) {
+  if (!value) return `${siteMetadata.siteUrl}/`
+  if (/^https?:\/\//i.test(value)) return value
+  const basePath = siteMetadata.basePath || ''
+  const pathname = value.startsWith('/') ? value : `/${value}`
+  const withBasePath =
+    basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+      ? pathname
+      : `${basePath}${pathname}`
+  return `${siteMetadata.siteOrigin}${withBasePath}`
+}
+
 export async function generateMetadata(props: {
   params: Promise<{ slug: string[] }>
 }): Promise<Metadata | undefined> {
@@ -45,7 +57,7 @@ export async function generateMetadata(props: {
   }
   const ogImages = imageList.map((img) => {
     return {
-      url: img && img.includes('http') ? img : siteMetadata.siteUrl + img,
+      url: toAbsoluteUrl(img),
     }
   })
 
@@ -56,7 +68,7 @@ export async function generateMetadata(props: {
       title: post.title,
       description: post.summary,
       siteName: siteMetadata.title,
-      locale: 'en_US',
+      locale: 'zh_CN',
       type: 'article',
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
@@ -68,13 +80,19 @@ export async function generateMetadata(props: {
       card: 'summary_large_image',
       title: post.title,
       description: post.summary,
-      images: imageList,
+      images: imageList.map((img) => toAbsoluteUrl(img)),
+    },
+    alternates: {
+      canonical: './',
     },
   }
 }
 
+export const dynamicParams = false
+
 export const generateStaticParams = async () => {
-  return allBlogs.map((p) => ({ slug: p.slug.split('/').map((name) => decodeURI(name)) }))
+  const publishPosts = allBlogs.filter((p) => process.env.NODE_ENV !== 'production' || !p.draft)
+  return publishPosts.map((p) => ({ slug: p.slug.split('/').map((name) => decodeURI(name)) }))
 }
 
 export default async function Page(props: { params: Promise<{ slug: string[] }> }) {

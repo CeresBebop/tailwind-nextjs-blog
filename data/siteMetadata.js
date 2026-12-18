@@ -1,102 +1,91 @@
-/** @type {import("pliny/config").PlinyConfig } */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { getSiteConfig } = require('../lib/siteConfig')
+
+const site = getSiteConfig()
+const basePath = site.basePath
+
+// 评论默认关闭：只有在 NEXT_PUBLIC_COMMENTS_ENABLED=true 且 Giscus 四项配置齐全时才启用。
+const giscusRepo = process.env.NEXT_PUBLIC_GISCUS_REPO || ''
+const giscusRepositoryId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID || ''
+const giscusCategory = process.env.NEXT_PUBLIC_GISCUS_CATEGORY || ''
+const giscusCategoryId = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || ''
+const commentsEnabled =
+  process.env.NEXT_PUBLIC_COMMENTS_ENABLED === 'true' &&
+  Boolean(giscusRepo && giscusRepositoryId && giscusCategory && giscusCategoryId)
+
+// Newsletter 默认关闭：静态站点不提供 /api/newsletter，需自行配置第三方外部表单接口。
+const newsletterEndpoint = process.env.NEXT_PUBLIC_NEWSLETTER_ENDPOINT || ''
+const newsletterEnabled =
+  process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === 'true' && Boolean(newsletterEndpoint)
+
+/**
+ * @type {Omit<import("pliny/config").PlinyConfig, 'newsletter'> & {
+ *   siteOrigin: string
+ *   basePath: string
+ *   newsletter: { enabled: boolean; endpoint: string }
+ * }}
+ */
 const siteMetadata = {
-  title: 'Next.js Starter Blog',
-  author: 'Tails Azimuth',
-  headerTitle: 'TailwindBlog',
-  description: 'A blog created with Next.js and Tailwind.css',
-  language: 'en-us',
-  theme: 'system', // system, dark or light
-  siteUrl: 'https://tailwind-nextjs-starter-blog.vercel.app',
-  siteRepo: 'https://github.com/timlrx/tailwind-nextjs-starter-blog',
-  siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
-  socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.png`,
-  mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'address@yoursite.com',
-  github: 'https://github.com',
-  x: 'https://twitter.com/x',
-  // twitter: 'https://twitter.com/Twitter',
-  facebook: 'https://facebook.com',
-  youtube: 'https://youtube.com',
-  linkedin: 'https://www.linkedin.com',
-  threads: 'https://www.threads.net',
-  instagram: 'https://www.instagram.com',
-  medium: 'https://medium.com',
-  bluesky: 'https://bsky.app/',
-  locale: 'en-US',
-  // set to true if you want a navbar fixed to the top
-  stickyNav: false,
-  analytics: {
-    // If you want to use an analytics provider you have to add it to the
-    // content security policy in the `next.config.js` file.
-    // supports Plausible, Simple Analytics, Umami, Posthog or Google Analytics.
-    umamiAnalytics: {
-      // We use an env variable for this site to avoid other users cloning our analytics ID
-      umamiWebsiteId: process.env.NEXT_UMAMI_ID, // e.g. 123e4567-e89b-12d3-a456-426614174000
-      // You may also need to overwrite the script if you're storing data in the US - ex:
-      // src: 'https://us.umami.is/script.js'
-      // Remember to add 'us.umami.is' in `next.config.js` as a permitted domain for the CSP
-    },
-    // plausibleAnalytics: {
-    //   plausibleDataDomain: '', // e.g. tailwind-nextjs-starter-blog.vercel.app
-    // If you are hosting your own Plausible.
-    //   src: '', // e.g. https://plausible.my-domain.com/js/script.js
-    // },
-    // simpleAnalytics: {},
-    // posthogAnalytics: {
-    //   posthogProjectApiKey: '', // e.g. 123e4567-e89b-12d3-a456-426614174000
-    // },
-    // googleAnalytics: {
-    //   googleAnalyticsId: '', // e.g. G-XXXXXXX
-    // },
-  },
+  title: '我的技术博客',
+  author: '你的昵称',
+  headerTitle: '我的技术博客',
+  description: '记录工程实践、阅读与思考的个人技术博客。',
+  language: 'zh-CN',
+  theme: 'system', // system / dark / light，默认跟随系统
+  // 站点公开地址（含子路径），由 NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_BASE_PATH 自动推导
+  siteUrl: site.siteUrl,
+  siteOrigin: site.siteOrigin,
+  basePath,
+  siteRepo:
+    process.env.NEXT_PUBLIC_SITE_REPO || 'https://github.com/CeresBebop/tailwind-nextjs-blog',
+  siteLogo: `${basePath}/static/images/logo.png`,
+  // 注意：Next.js metadata 会自动为站内图片补上 basePath，因此这里不要预先拼接。
+  // 需要绝对地址的地方（JSON-LD、RSS、手动拼装的 og:image）用 siteOrigin + basePath 生成。
+  socialBanner: '/static/images/twitter-card.png',
+  email: 'you@example.com',
+  github: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/CeresBebop',
+  // 其余社交链接留空即可，页脚会自动隐藏未配置的图标
+  // x: 'https://x.com/yourname',
+  // linkedin: 'https://www.linkedin.com/in/yourname',
+  // bluesky: 'https://bsky.app/profile/yourname',
+  locale: 'zh-CN',
+  stickyNav: true,
+  // 可选统计服务：未填写 Umami Website ID 时不输出任何统计脚本。
+  analytics: process.env.NEXT_PUBLIC_UMAMI_ID
+    ? {
+        umamiAnalytics: {
+          umamiWebsiteId: process.env.NEXT_PUBLIC_UMAMI_ID,
+        },
+      }
+    : {},
   newsletter: {
-    // supports mailchimp, buttondown, convertkit, klaviyo, revue, emailoctopus, beehive
-    // Please add your .env file and modify it according to your selection
-    provider: 'buttondown',
+    enabled: newsletterEnabled,
+    endpoint: newsletterEndpoint,
   },
-  comments: {
-    // If you want to use an analytics provider you have to add it to the
-    // content security policy in the `next.config.js` file.
-    // Select a provider and use the environment variables associated to it
-    // https://vercel.com/docs/environment-variables
-    provider: 'giscus', // supported providers: giscus, utterances, disqus
-    giscusConfig: {
-      // Visit the link below, and follow the steps in the 'configuration' section
-      // https://giscus.app/
-      repo: process.env.NEXT_PUBLIC_GISCUS_REPO,
-      repositoryId: process.env.NEXT_PUBLIC_GISCUS_REPOSITORY_ID,
-      category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY,
-      categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID,
-      mapping: 'pathname', // supported options: pathname, url, title
-      reactions: '1', // Emoji reactions: 1 = enable / 0 = disable
-      // Send discussion metadata periodically to the parent window: 1 = enable / 0 = disable
-      metadata: '0',
-      // theme example: light, dark, dark_dimmed, dark_high_contrast
-      // transparent_dark, preferred_color_scheme, custom
-      theme: 'light',
-      // theme when dark mode
-      darkTheme: 'transparent_dark',
-      // If the theme option above is set to 'custom`
-      // please provide a link below to your custom theme css file.
-      // example: https://giscus.app/themes/custom_example.css
-      themeURL: '',
-      // This corresponds to the `data-lang="en"` in giscus's configurations
-      lang: 'en',
-    },
-  },
+  comments: commentsEnabled
+    ? {
+        provider: 'giscus',
+        giscusConfig: {
+          repo: giscusRepo,
+          repositoryId: giscusRepositoryId,
+          category: giscusCategory,
+          categoryId: giscusCategoryId,
+          mapping: 'pathname', // pathname / url / title
+          reactions: '1',
+          metadata: '0',
+          theme: 'light',
+          darkTheme: 'transparent_dark',
+          themeURL: '',
+          lang: 'zh-CN',
+        },
+      }
+    : undefined,
   search: {
-    provider: 'kbar', // kbar or algolia
+    // 构建期本地索引：contentlayer onSuccess 写入 public/search.json，纯客户端 kbar 读取
+    provider: 'kbar',
     kbarConfig: {
-      searchDocumentsPath: `${process.env.BASE_PATH || ''}/search.json`, // path to load documents to search
+      searchDocumentsPath: `${basePath}/search.json`,
     },
-    // provider: 'algolia',
-    // algoliaConfig: {
-    //   // The application ID provided by Algolia
-    //   appId: 'R2IYF7ETH7',
-    //   // Public API key: it is safe to commit it
-    //   apiKey: '599cec31baffa4868cae4e79f180729b',
-    //   indexName: 'docsearch',
-    // },
   },
 }
 

@@ -1,0 +1,90 @@
+---
+title: '用 Next.js 与 GitHub Pages 搭建纯静态技术博客'
+date: '2026-12-18'
+tags: ['Next.js', 'GitHub Pages', '静态站点']
+draft: false
+summary: '从 next.config 的静态导出、子路径资源处理到 GitHub Actions 自动部署，记录一次可复现的博客搭建实践。'
+images: '/static/images/blog/static-export.png'
+---
+
+把博客部署到 GitHub Pages 的关键，是让整个站点在**构建期**就变成一组可以直接托管的静态文件。本文以这个博客本身为例，记录从模板到静态导出的完整流程。
+
+<TOCInline toc={props.toc} asDisclosure />
+
+## 为什么选择纯静态导出
+
+GitHub Pages 只提供静态文件托管，没有 Node.js 运行时，也不支持按需渲染。因此下面这些能力都需要在构建阶段完成：
+
+| 能力           | 静态导出方案                             | 是否依赖服务端 |
+| -------------- | ---------------------------------------- | -------------- |
+| 文章与标签页   | `generateStaticParams()` 预生成          | 否             |
+| 站内搜索       | 构建期生成 `search.json`，客户端读取     | 否             |
+| RSS 与站点地图 | 构建后脚本生成 `feed.xml`、`sitemap.xml` | 否             |
+| 评论           | 纯客户端 Giscus（可关闭）                | 否             |
+| 订阅表单       | 外部静态接口或第三方表单（默认关闭）     | 否             |
+
+> 一个实用的判断标准：如果某个功能需要在用户请求到达时执行 Node.js 代码，它就不适合直接放进 GitHub Pages 的产物里。
+
+## 静态导出配置
+
+`next.config.js` 中需要开启静态导出、关闭图片优化，并开启尾斜杠，避免内页刷新时出现 404。
+
+```js
+const nextConfig = {
+  output: 'export',
+  basePath,
+  assetPrefix: basePath,
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
+}
+```
+
+其中 `basePath` 会根据部署环境自动推导：
+
+- 仓库名为 `YOUR_USERNAME.github.io`，或 `public/CNAME` 配置了自定义域名时，值为空字符串；
+- 普通项目仓库部署到 `https://YOUR_USERNAME.github.io/YOUR_REPO/` 时，值为 `/YOUR_REPO`；
+- 也可以在本地或 Actions 中通过 `NEXT_PUBLIC_BASE_PATH` 显式指定。
+
+## 子路径下的静态资源
+
+开启 `basePath` 后，`next/link` 会自动加上前缀，但普通 `<img>` 和部分静态字符串不会。这个博客在构建期把解析结果通过 `NEXT_PUBLIC_BASE_PATH` 暴露给组件，统一处理这些位置：
+
+1. `data/siteMetadata.js` 中的 `socialBanner` 保持不带前缀，由 Next.js metadata 自动补全，JSON-LD 与 RSS 则通过统一的绝对地址工具生成；
+2. `components/Image.tsx` 与 `components/MDXImage.tsx` 在渲染时为站内图片补上前缀，并避免重复拼接；
+3. `app/layout.tsx` 中的 favicon、manifest 与 RSS 链接；
+4. `contentlayer.config.ts` 生成搜索索引时写入的完整图片地址。
+
+![静态导出与子路径资源示意](/static/images/blog/static-export.png)
+
+## GitHub Actions 自动部署
+
+工作流只需要三步：安装依赖、执行构建、发布 `out` 目录。
+
+```yaml
+- name: Install dependencies
+  run: npm ci
+
+- name: Build static site
+  run: npm run build
+
+- name: Deploy to GitHub Pages
+  uses: actions/deploy-pages@v4
+```
+
+> 记得在仓库的 **Settings → Pages** 中把 Source 切换为 **GitHub Actions**。如果使用自定义域名，还需要在 `public/CNAME` 中写入域名，或在 Pages 设置中填写。
+
+## 常见问题
+
+### 为什么需要 `.nojekyll`？
+
+GitHub Pages 默认使用 Jekyll 处理站点文件，会忽略以下划线开头的目录，例如 `_next/`。在 `public/.nojekyll` 放置一个空文件，Next.js 会把它复制到导出产物中，从而避免样式和脚本全部 404。
+
+### 为什么站内搜索不需要服务端？
+
+`contentlayer.config.ts` 在构建期把文章摘要写入 `search.json`，kbar 在浏览器中读取该 JSON 并完成过滤。它没有数据库，也没有 API Route，因此可以随静态站点一起部署。
+
+## 小结
+
+纯静态导出不是功能缩水，而是把计算前移到构建期。只要把动态路由、静态资源前缀和评论/订阅这类外部依赖处理清楚，GitHub Pages 就足以稳定托管一个阅读体验良好的个人技术博客。

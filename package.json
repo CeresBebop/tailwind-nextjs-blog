@@ -1,14 +1,18 @@
 {
-  "name": "tailwind-nextjs-starter-blog",
-  "version": "2.4.0",
+  "name": "my-tech-blog",
+  "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "next dev",
-    "dev": "cross-env INIT_CWD=$PWD next dev",
-    "build": "cross-env INIT_CWD=$PWD next build && cross-env NODE_OPTIONS='--experimental-json-modules' node ./scripts/postbuild.mjs",
-    "serve": "next start",
-    "analyze": "cross-env ANALYZE=true next build",
-    "lint": "next lint --fix --dir pages --dir app --dir components --dir lib --dir layouts --dir scripts",
+    "dev": "next dev",
+    "prebuild": "node ./scripts/prebuild.mjs",
+    "build": "next build && node ./scripts/postbuild.mjs",
+    "preview": "serve out -l 3000",
+    "serve": "serve out -l 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
     "prepare": "husky"
   },
   "dependencies": {
@@ -64,15 +68,15 @@
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
+    "serve": "^14.2.4",
     "typescript": "^5.9.3"
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx)": [
-      "yarn eslint --fix"
+      "eslint --fix --no-warn-ignored"
     ],
     "*.+(js|jsx|ts|tsx|json|css|md|mdx)": [
-      "yarn prettier --write"
+      "prettier --write"
     ]
-  },
-  "packageManager": "yarn@3.6.1"
+  }
 }
